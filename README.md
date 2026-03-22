@@ -2,13 +2,14 @@
   <img src="assets/icons/icon-64.png" width="80">
   <h1>Folio</h1>
   <p><strong>A native GTK4 tabbed text editor and document viewer for Linux.</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg"></a>
+    <img src="https://img.shields.io/badge/platform-Ubuntu%2024.04-orange.svg">
+    <img src="https://img.shields.io/badge/GTK-4.0-blue.svg">
+    <a href="https://github.com/Shadab909/folio/releases"><img src="https://img.shields.io/github/v/release/Shadab909/folio"></a>
+  </p>
+  <p>Folio lets you open, view, and edit multiple file formats in a clean, modern tabbed interface with dark theme support, preferences, and <code>.deb</code> packaging.</p>
 </div>
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Ubuntu%2024.04-orange.svg)]()
-[![GTK](https://img.shields.io/badge/GTK-4.0-blue.svg)]()
-[![Release](https://img.shields.io/github/v/release/Shadab909/folio)](https://github.com/Shadab909/folio/releases)
-
-Folio lets you open, view, and edit multiple file formats in a clean, modern tabbed interface with dark theme support, preferences, and `.deb` packaging.
 
 ---
 
