@@ -1,0 +1,427 @@
+/* ============================================
+   Folio — CSS Theme System
+   Uses CSS variables for theming.
+   ============================================ */
+
+/* ── Theme: Catppuccin Mocha (default dark) ── */
+.theme-catppuccin-mocha {
+    --bg-base: #1e1e2e;
+    --bg-surface: #181825;
+    --bg-overlay: #313244;
+    --bg-highlight: #45475a;
+    --fg-text: #cdd6f4;
+    --fg-subtext: #a6adc8;
+    --fg-muted: #6c7086;
+    --accent: #89b4fa;
+    --green: #a6e3a1;
+    --yellow: #e5c07b;
+    --red: #f38ba8;
+    --border: #313244;
+}
+
+/* ── Theme: Catppuccin Latte (light) ── */
+.theme-catppuccin-latte {
+    --bg-base: #eff1f5;
+    --bg-surface: #e6e9ef;
+    --bg-overlay: #ccd0da;
+    --bg-highlight: #bcc0cc;
+    --fg-text: #4c4f69;
+    --fg-subtext: #5c5f77;
+    --fg-muted: #7c7f93;
+    --accent: #1e66f5;
+    --green: #40a02b;
+    --yellow: #df8e1d;
+    --red: #d20f39;
+    --border: #ccd0da;
+}
+
+/* ── Theme: Tokyo Night ── */
+.theme-tokyo-night {
+    --bg-base: #1a1b26;
+    --bg-surface: #16161e;
+    --bg-overlay: #292e42;
+    --bg-highlight: #3b4261;
+    --fg-text: #c0caf5;
+    --fg-subtext: #a9b1d6;
+    --fg-muted: #565f89;
+    --accent: #7aa2f7;
+    --green: #9ece6a;
+    --yellow: #e0af68;
+    --red: #f7768e;
+    --border: #292e42;
+}
+
+/* ── Theme: Nord ── */
+.theme-nord {
+    --bg-base: #2e3440;
+    --bg-surface: #272c36;
+    --bg-overlay: #3b4252;
+    --bg-highlight: #434c5e;
+    --fg-text: #d8dee9;
+    --fg-subtext: #b0b8c8;
+    --fg-muted: #616e88;
+    --accent: #88c0d0;
+    --green: #a3be8c;
+    --yellow: #ebcb8b;
+    --red: #bf616a;
+    --border: #3b4252;
+}
+
+/* ============================================
+   Base Styles (use CSS variables)
+   ============================================ */
+
+/* === Window & General === */
+window {
+    background-color: var(--bg-base);
+    color: var(--fg-text);
+}
+
+/* === Header Bar === */
+headerbar {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+    min-height: 42px;
+}
+
+headerbar title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--fg-text);
+}
+
+/* === Toolbar === */
+.toolbar {
+    background: var(--bg-base);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 12px;
+    min-height: 38px;
+}
+
+.toolbar button {
+    background: var(--bg-overlay);
+    color: var(--fg-text);
+    border: 1px solid var(--bg-highlight);
+    border-radius: 6px;
+    padding: 4px 14px;
+    min-height: 28px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.toolbar button:hover {
+    background: var(--bg-highlight);
+}
+
+.toolbar button:disabled {
+    opacity: 0.4;
+    color: var(--fg-muted);
+}
+
+.toolbar-save-icon {
+    margin-right: 4px;
+}
+
+/* === Edit Toggle Button === */
+.edit-toggle-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 6px;
+    min-height: 28px;
+    transition: background 150ms, color 150ms;
+}
+
+.edit-btn-view {
+    background: var(--bg-overlay);
+    color: var(--fg-subtext);
+    border: 1px solid var(--bg-highlight);
+}
+
+.edit-btn-view:hover {
+    background: var(--bg-highlight);
+}
+
+.edit-btn-edit {
+    background: alpha(@theme_selected_bg_color, 0.15);
+    color: var(--green);
+    border: 1px solid alpha(@theme_selected_bg_color, 0.3);
+}
+
+.edit-btn-edit:hover {
+    background: alpha(@theme_selected_bg_color, 0.25);
+}
+
+/* === PDF Read-only Label === */
+.pdf-readonly-label {
+    font-size: 12px;
+    color: var(--fg-subtext);
+    font-style: italic;
+}
+
+/* === Tabs / Notebook === */
+notebook header {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+}
+
+notebook header tabs {
+    background: transparent;
+}
+
+notebook header tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 4px;
+    margin: 0 1px;
+    border-radius: 0;
+    transition: border-color 200ms;
+}
+
+notebook header tab:checked {
+    background: alpha(@theme_selected_bg_color, 0.05);
+    border-bottom: 2px solid var(--accent);
+}
+
+notebook header tab:hover:not(:checked) {
+    background: alpha(@theme_selected_bg_color, 0.03);
+}
+
+notebook stack {
+    background: var(--bg-base);
+}
+
+/* === Tab Label Components === */
+.tab-label-box {
+    padding: 0 4px;
+}
+
+.tab-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 6px;
+    letter-spacing: 0.5px;
+}
+
+.tab-badge-txt { background: #5b9bd5; color: #ffffff; }
+.tab-badge-pdf { background: #e06c75; color: #ffffff; }
+.tab-badge-md  { background: #c678dd; color: #ffffff; }
+.tab-badge-docx { background: #e5c07b; color: #1e1e2e; }
+
+.tab-filename {
+    font-size: 12px;
+    color: var(--fg-text);
+    margin-right: 6px;
+}
+
+.tab-close-btn {
+    min-width: 18px;
+    min-height: 18px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg-muted);
+    border: none;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.tab-close-btn:hover {
+    background: alpha(@error_color, 0.2);
+    color: var(--red);
+}
+
+.tab-unsaved-dot {
+    color: var(--yellow);
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+/* === Markdown Rendered View === */
+.md-render-view {
+    background: var(--bg-base);
+    color: var(--fg-text);
+    font-size: 13px;
+}
+
+/* === Sidebar Toggle Active === */
+.toolbar button:checked {
+    background: var(--bg-highlight);
+    border-color: var(--accent);
+}
+
+/* === Sidebar === */
+.sidebar {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    min-width: 180px;
+}
+
+.sidebar-header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fg-muted);
+    letter-spacing: 1px;
+    padding: 12px 14px 6px 14px;
+}
+
+.sidebar list {
+    background: transparent;
+}
+
+.sidebar list row {
+    padding: 6px 14px;
+    border-radius: 0;
+    margin: 0;
+    transition: background 150ms;
+}
+
+.sidebar list row:selected {
+    background: alpha(@theme_selected_bg_color, 0.12);
+}
+
+.sidebar list row:hover:not(:selected) {
+    background: alpha(@theme_selected_bg_color, 0.04);
+}
+
+.sidebar-icon {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 8px;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-filename {
+    font-size: 12px;
+    color: var(--fg-text);
+}
+
+.sidebar-icon-txt { background: #5b9bd5; color: #fff; }
+.sidebar-icon-pdf { background: #e06c75; color: #fff; }
+.sidebar-icon-md  { background: #c678dd; color: #fff; }
+.sidebar-icon-docx { background: #e5c07b; color: #1e1e2e; }
+
+/* === Status Bar === */
+.status-bar {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    padding: 4px 14px;
+    min-height: 24px;
+}
+
+.status-bar label {
+    font-size: 11px;
+    color: var(--fg-muted);
+}
+
+.status-dot { font-size: 16px; margin-right: 4px; }
+.status-dot-unsaved { color: var(--yellow); }
+.status-dot-saved   { color: var(--green); }
+.status-dot-pdf     { color: var(--red); }
+
+.status-save-text { font-size: 11px; margin-right: 16px; }
+.status-save-unsaved  { color: var(--yellow); }
+.status-save-saved    { color: var(--green); }
+.status-save-readonly { color: var(--fg-muted); }
+
+.status-cursor   { font-size: 11px; color: var(--fg-muted); margin-right: 16px; }
+.status-encoding { font-size: 11px; color: var(--fg-muted); margin-right: 16px; }
+.status-filename { font-size: 11px; color: var(--fg-subtext); }
+
+/* === PDF Viewer === */
+.pdf-nav { padding: 8px; }
+.pdf-page-label { font-size: 12px; color: var(--fg-subtext); margin: 0 8px; }
+
+/* === Styled doc view === */
+.doc-styled-view {
+    background: var(--bg-base);
+    color: var(--fg-text);
+    font-size: 13px;
+}
+
+/* === Source View === */
+textview text {
+    background: var(--bg-base);
+    color: var(--fg-text);
+}
+
+/* === Scrollbar === */
+scrollbar slider {
+    background: var(--bg-highlight);
+    border-radius: 10px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background: var(--fg-muted);
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider {
+    background: var(--bg-highlight);
+}
+
+/* === Preferences Dialog === */
+.preferences-dialog {
+    background: var(--bg-base);
+    color: var(--fg-text);
+}
+
+.prefs-section-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+}
+
+.prefs-row {
+    padding: 8px 12px;
+    border-radius: 8px;
+    min-height: 36px;
+}
+
+.prefs-row:hover {
+    background: alpha(@theme_selected_bg_color, 0.04);
+}
+
+.prefs-label {
+    font-size: 13px;
+    color: var(--fg-text);
+}
+
+/* === FlowBox Tab Bar (wrapped mode) === */
+.flowbox-tab-bar {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 4px 6px;
+}
+
+.flowbox-tab-bar flowboxchild {
+    padding: 0;
+    margin: 2px;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 200ms, background 200ms;
+}
+
+.flowbox-tab-bar flowboxchild:selected {
+    border-bottom: 2px solid var(--accent);
+    background: rgba(255,255,255,0.05);
+}
+
+.flowbox-tab-bar flowboxchild:hover:not(:selected) {
+    background: rgba(255,255,255,0.03);
+}
+
+.flowbox-tab {
+    padding: 4px 6px;
+}

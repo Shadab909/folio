@@ -1,0 +1,21 @@
+Package: folio
+Version: 1.0.0
+Section: editors
+Priority: optional
+Architecture: all
+Maintainer: Mohammad Shadab <sadabkhan90063@gmail.com>
+Homepage: https://github.com/Shadab909/folio
+Description: Tabbed text editor and document viewer for Linux
+ A native GTK4 desktop application for editing and viewing text,
+ markdown, Word documents, and PDFs in a clean tabbed interface
+ with multiple color themes and a customizable editor.
+Depends: python3 (>= 3.10),
+         python3-full,
+         python3-gi,
+         python3-gi-cairo,
+         gir1.2-gtk-4.0,
+         gir1.2-gtksource-5,
+         gir1.2-webkit2-4.1,
+         gir1.2-poppler-0.18,
+         python3-venv,
+         libreoffice-common

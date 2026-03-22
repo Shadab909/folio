@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Folio
+Comment=Tabbed Text Editor & Document Viewer
+GenericName=Text Editor
+Exec=/opt/folio/run.sh %F
+Icon=com.folio.editor
+Terminal=false
+Type=Application
+Categories=Utility;TextEditor;
+Keywords=text;editor;markdown;pdf;docx;viewer;
+StartupWMClass=com.folio.editor
+MimeType=text/plain;text/markdown;application/pdf;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/msword;

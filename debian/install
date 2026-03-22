@@ -1,0 +1,13 @@
+app.py /opt/folio/
+window.py /opt/folio/
+file_handler.py /opt/folio/
+style.css /opt/folio/
+run.sh /opt/folio/
+settings.py /opt/folio/
+preferences.py /opt/folio/
+viewers/__init__.py /opt/folio/viewers/
+viewers/txt_editor.py /opt/folio/viewers/
+viewers/pdf_viewer.py /opt/folio/viewers/
+viewers/md_viewer.py /opt/folio/viewers/
+viewers/doc_viewer.py /opt/folio/viewers/
+debian/folio.desktop /usr/share/applications/

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Folio post-install script
+# Creates venv, installs pip dependencies, and sets up icon
+set -e
+
+INSTALL_DIR="/opt/folio"
+
+echo "Setting up Folio virtual environment..."
+
+# Create venv with system site-packages (for gi bindings)
+python3 -m venv --system-site-packages "${INSTALL_DIR}/venv"
+
+# Install pip dependencies inside venv
+"${INSTALL_DIR}/venv/bin/pip" install --upgrade pip
+"${INSTALL_DIR}/venv/bin/pip" install markdown python-docx chardet
+
+# Make run.sh executable
+chmod +x "${INSTALL_DIR}/run.sh"
+
+# Update icon cache
+if command -v gtk-update-icon-cache &> /dev/null; then
+    gtk-update-icon-cache -f -t /usr/share/icons/hicolor 2>/dev/null || true
+fi
+
+# Update desktop and MIME database so "Open With" works in Nautilus
+if command -v update-desktop-database &> /dev/null; then
+    update-desktop-database /usr/share/applications 2>/dev/null || true
+fi
+
+echo "Folio installation complete!"
+exit 0
