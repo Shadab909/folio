@@ -1,10 +1,12 @@
-# <img src="assets/icons/icon-64.png" width="32" align="center"> Folio
+<div align="center">
+  <img src="assets/icons/icon-64.png" width="80">
+  <h1>Folio</h1>
+  <p><strong>A native GTK4 tabbed text editor and document viewer for Linux.</strong></p>
+</div>
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu%2024.04-orange.svg)]()
 [![GTK](https://img.shields.io/badge/GTK-4.0-blue.svg)]()
 [![Release](https://img.shields.io/github/v/release/Shadab909/folio)](https://github.com/Shadab909/folio/releases)
-
-**A native GTK4 tabbed text editor and document viewer for Linux.**
 
 Folio lets you open, view, and edit multiple file formats in a clean, modern tabbed interface with dark theme support, preferences, and `.deb` packaging.
 
@@ -50,27 +52,22 @@ Folio lets you open, view, and edit multiple file formats in a clean, modern tab
 ## 🚀 Installation
 
 ### Option 1 — Direct `.deb` install (recommended)
-
-Download the latest release:
-
-\```bash
+```bash
 wget https://github.com/Shadab909/folio/releases/latest/download/folio_1.0_all.deb
 sudo dpkg -i folio_1.0_all.deb
-\```
+```
 
-If you get dependency errors after dpkg, fix them with:
-
-\```bash
+If you hit dependency errors, run:
+```bash
 sudo apt --fix-broken install
-\```
+```
 
-After install, **Folio** appears in your application launcher.
+Folio will appear in your application launcher after install.
 
 ---
 
 ### Option 2 — Run from source
-
-\```bash
+```bash
 # 1. Clone the repo
 git clone https://github.com/Shadab909/folio.git
 cd folio
@@ -80,13 +77,13 @@ bash setup.sh
 
 # 3. Run
 bash run.sh
-\```
+```
 
 ### Uninstall
-
-\```bash
+```bash
 sudo dpkg -r folio
-\```
+```
+
 
 ## ⌨️ Keyboard Shortcuts
 
